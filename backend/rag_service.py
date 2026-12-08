@@ -16,9 +16,6 @@ client = chromadb.PersistentClient(
     path=str(BASE_DIR / "chroma_db")
 )
 
-collection = client.get_collection(
-    name="orvel_knowledge"
-)
 
 # Connect to Gemini
 gemini_client = genai.Client(
@@ -59,6 +56,11 @@ def check_relevance(question, context):
 
 
 def generate_rag_response(question):
+
+    collection = client.get_collection(
+        name="orvel_knowledge"
+    )
+
     # 1. Convert customer question into an embedding
     question_embedding = generate_embedding(question)
 
@@ -150,6 +152,10 @@ if __name__ == "__main__":
 
     question = "How long does delivery take?"
 
+    collection = client.get_collection(
+        name="orvel_knowledge"
+    )
+
     question_embedding = generate_embedding(question)
 
     results = collection.query(
@@ -172,3 +178,4 @@ if __name__ == "__main__":
     relevance = check_relevance(question, context)
 
     print("\nRelevance:", relevance)
+

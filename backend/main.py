@@ -3,9 +3,14 @@ from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.rag_service import generate_rag_response
+from backend.vector_store import store_documents
 
 # Initialize FastAPI
 app = FastAPI(title="Orvel AI Assistant")
+
+@app.on_event("startup")
+def startup_event():
+    store_documents()
 
 app.add_middleware(
     CORSMiddleware,
