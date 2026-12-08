@@ -4,13 +4,34 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.rag_service import generate_rag_response
 from backend.vector_store import store_documents
+import urllib.request
+import json
 
 # Initialize FastAPI
 app = FastAPI(title="Orvel AI Assistant")
 
+
+def check_server_location():
+    try:
+        with urllib.request.urlopen(
+                "https://ipapi.co/json/", timeout=10
+        ) as response:
+            data = json.loads(response.read())
+
+        print("SERVER IP:", data.get("ip"))
+        print("SERVER COUNTRY:", data.get("country_name"))
+        print("SERVER REGION:", data.get("region"))
+        print("SERVER CITY:", data.get("city"))
+
+    except Exception as e:
+        print("Location check failed:", str(e))
+
+
 @app.on_event("startup")
 def startup_event():
+    check_server_location()
     store_documents()
+
 
 app.add_middleware(
     CORSMiddleware,
