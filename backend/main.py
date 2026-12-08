@@ -12,14 +12,17 @@ app = FastAPI(title="Orvel AI Assistant")
 
 
 def check_server_location():
+    import urllib.request
+    import json
+
     try:
         with urllib.request.urlopen(
-                "https://ipapi.co/json/", timeout=10
+                "https://ipwho.is/", timeout=15
         ) as response:
             data = json.loads(response.read())
 
-        print("SERVER IP:", data.get("ip"))
-        print("SERVER COUNTRY:", data.get("country_name"))
+        print("LOCATION CHECK SUCCESS:", data.get("success"))
+        print("SERVER COUNTRY:", data.get("country"))
         print("SERVER REGION:", data.get("region"))
         print("SERVER CITY:", data.get("city"))
 
